@@ -33,13 +33,13 @@ class OnlineSalesRegisterCollector:
             self.__name_items.remove(name)
     def check_amount(self):
         total = []
-        discount_index = 0.9
         for item in self.__name_items:
             total.append(self.__item_price[item])
         sum_total = sum(total)
-        sum_total_discounted = sum_total * discount_index
+
         if len(self.__name_items) > 10:
-            return sum_total_discounted
+            discount_index = 0.9
+            return sum_total * discount_index
         else:
             return sum_total
 
